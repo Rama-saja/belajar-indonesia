@@ -1,0 +1,1092 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>🌴 Menjelajahi Keindahan Indonesia</title>
+<link href="https://fonts.googleapis.com/css2?family=Fredoka+One&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root {
+  --sky: #4ECDC4;
+  --sky-dark: #2AB5AC;
+  --tropic: #6BCB77;
+  --yellow: #FFD166;
+  --orange: #FF6B35;
+  --coral: #FF8C69;
+  --purple: #A78BFA;
+  --pink: #FF85A1;
+  --white: #FFFDF7;
+  --dark: #2D3436;
+  --card-bg: #FFFDF7;
+  --shadow: 0 8px 32px rgba(0,0,0,0.12);
+  --radius: 24px;
+}
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; }
+body {
+  font-family: 'Nunito', sans-serif;
+  background: linear-gradient(135deg, #E0F7FA 0%, #E8F5E9 50%, #FFF9C4 100%);
+  min-height: 100vh;
+  overflow-x: hidden;
+  color: var(--dark);
+}
+
+/* NAV */
+.nav {
+  position: fixed; top: 0; left: 0; right: 0; z-index: 1000;
+  background: rgba(255,253,247,0.92);
+  backdrop-filter: blur(12px);
+  border-bottom: 3px solid var(--yellow);
+  padding: 0 20px;
+  display: flex; align-items: center; justify-content: space-between;
+  height: 60px;
+  box-shadow: 0 4px 20px rgba(0,0,0,0.08);
+}
+.nav-logo { font-family: 'Fredoka One', cursive; font-size: 1.3rem; color: var(--orange); }
+.nav-items { display: flex; gap: 6px; flex-wrap: wrap; }
+.nav-btn {
+  background: none; border: 2px solid transparent; border-radius: 20px;
+  padding: 4px 10px; font-family: 'Nunito', sans-serif; font-size: 0.75rem; font-weight: 700;
+  cursor: pointer; transition: all 0.2s; color: var(--dark);
+}
+.nav-btn:hover, .nav-btn.active { background: var(--yellow); border-color: var(--orange); color: var(--dark); }
+
+/* PAGES */
+.page { display: none; min-height: 100vh; padding: 80px 20px 40px; }
+.page.active { display: block; animation: fadeSlide 0.4s ease; }
+@keyframes fadeSlide {
+  from { opacity: 0; transform: translateY(20px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* FLOATING DECORATIONS */
+.float-deco {
+  position: fixed; pointer-events: none; z-index: 0;
+  font-size: 2rem; opacity: 0.15;
+  animation: floatDeco 6s ease-in-out infinite;
+}
+@keyframes floatDeco {
+  0%,100% { transform: translateY(0) rotate(0deg); }
+  50% { transform: translateY(-20px) rotate(10deg); }
+}
+
+/* PAGE 1 - INTRO */
+#page1 {
+  display: flex; flex-direction: column; align-items: center; justify-content: center;
+  text-align: center; position: relative; overflow: hidden;
+  background: linear-gradient(160deg, #B2EBF2 0%, #C8E6C9 40%, #FFF9C4 80%, #FFE0B2 100%);
+  min-height: 100vh;
+}
+#page1.active { display: flex; }
+.p1-island {
+  font-size: 8rem; animation: bounce 2s ease-in-out infinite;
+  filter: drop-shadow(0 10px 20px rgba(0,0,0,0.15));
+}
+@keyframes bounce {
+  0%,100% { transform: translateY(0); }
+  50% { transform: translateY(-15px); }
+}
+.p1-title {
+  font-family: 'Fredoka One', cursive;
+  font-size: clamp(2rem, 6vw, 4rem);
+  color: var(--orange);
+  text-shadow: 3px 3px 0 rgba(255,107,53,0.2);
+  margin: 16px 0 8px;
+  line-height: 1.1;
+}
+.p1-subtitle {
+  font-size: clamp(1rem, 2.5vw, 1.3rem);
+  color: var(--sky-dark);
+  font-weight: 700; margin-bottom: 32px;
+  max-width: 500px;
+}
+.maskot-box {
+  background: white; border-radius: var(--radius); padding: 20px 30px;
+  border: 3px solid var(--yellow); box-shadow: var(--shadow);
+  margin-bottom: 32px; position: relative;
+  max-width: 340px;
+}
+.maskot-box::before {
+  content: ''; position: absolute; bottom: -16px; left: 50%; transform: translateX(-50%);
+  border: 12px solid transparent; border-top-color: var(--yellow);
+}
+.maskot-name { font-family: 'Fredoka One', cursive; color: var(--orange); font-size: 1rem; }
+.maskot-speech { font-size: 0.95rem; color: var(--dark); font-weight: 600; margin-top: 4px; }
+.maskot-emoji { font-size: 3.5rem; display: block; margin-bottom: 8px; }
+.btn-start {
+  background: linear-gradient(135deg, var(--orange), #FF8C00);
+  color: white; border: none; border-radius: 50px;
+  padding: 16px 48px; font-family: 'Fredoka One', cursive; font-size: 1.4rem;
+  cursor: pointer; box-shadow: 0 8px 25px rgba(255,107,53,0.4);
+  transition: all 0.3s; text-transform: none;
+  display: flex; align-items: center; gap: 10px;
+}
+.btn-start:hover { transform: translateY(-4px) scale(1.05); box-shadow: 0 14px 35px rgba(255,107,53,0.5); }
+.clouds { position: absolute; top: 0; left: 0; right: 0; height: 100%; overflow: hidden; pointer-events: none; }
+.cloud { position: absolute; font-size: 3rem; opacity: 0.3; animation: cloudMove linear infinite; }
+@keyframes cloudMove { from { transform: translateX(-100px); } to { transform: translateX(calc(100vw + 100px)); } }
+
+/* SECTIONS */
+.section-title {
+  font-family: 'Fredoka One', cursive;
+  font-size: clamp(1.8rem, 4vw, 2.8rem);
+  text-align: center; margin-bottom: 8px;
+}
+.section-sub { text-align: center; font-size: 1rem; color: #666; margin-bottom: 32px; font-weight: 600; }
+.section-wrap { max-width: 1000px; margin: 0 auto; }
+
+/* PAGE 2 - TUJUAN */
+#page2 { background: linear-gradient(160deg, #E8F5E9 0%, #E0F7FA 100%); }
+.tujuan-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 20px; }
+.tujuan-card {
+  background: white; border-radius: var(--radius); padding: 28px 24px;
+  border: 3px solid transparent; box-shadow: var(--shadow);
+  transition: all 0.3s; text-align: center;
+  position: relative; overflow: hidden;
+}
+.tujuan-card:nth-child(1) { border-color: var(--sky); }
+.tujuan-card:nth-child(2) { border-color: var(--tropic); }
+.tujuan-card:nth-child(3) { border-color: var(--orange); }
+.tujuan-card:hover { transform: translateY(-6px); box-shadow: 0 16px 40px rgba(0,0,0,0.15); }
+.tujuan-icon { font-size: 3rem; margin-bottom: 12px; display: block; }
+.tujuan-card h3 { font-family: 'Fredoka One', cursive; font-size: 1.2rem; margin-bottom: 8px; }
+.tujuan-card p { font-size: 0.9rem; color: #555; line-height: 1.5; }
+.tujuan-badge {
+  display: inline-block; background: var(--yellow); color: var(--dark);
+  border-radius: 20px; padding: 3px 12px; font-size: 0.75rem; font-weight: 700;
+  margin-bottom: 10px;
+}
+
+/* PAGE 3 - GALERI */
+#page3 { background: linear-gradient(160deg, #FFF9C4 0%, #E8F5E9 100%); }
+.galeri-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 16px; }
+.wisata-card {
+  background: white; border-radius: var(--radius); overflow: hidden;
+  box-shadow: var(--shadow); cursor: pointer;
+  transition: all 0.3s; border: 3px solid transparent;
+  position: relative;
+}
+.wisata-card:hover { transform: translateY(-8px) scale(1.02); border-color: var(--yellow); box-shadow: 0 20px 50px rgba(0,0,0,0.18); }
+.wisata-img {
+  width: 100%; height: 150px; display: flex; align-items: center; justify-content: center;
+  font-size: 4rem; background: linear-gradient(135deg, #E3F2FD, #E8F5E9);
+  position: relative; overflow: hidden;
+}
+.wisata-info { padding: 12px 14px; }
+.wisata-name { font-family: 'Fredoka One', cursive; font-size: 1rem; color: var(--dark); }
+.wisata-loc { font-size: 0.8rem; color: #888; margin-top: 2px; }
+.wisata-tag {
+  display: inline-block; font-size: 0.7rem; padding: 2px 8px; border-radius: 10px;
+  font-weight: 700; margin-top: 6px;
+}
+.click-hint {
+  position: absolute; top: 8px; right: 8px;
+  background: var(--orange); color: white; border-radius: 50%; width: 28px; height: 28px;
+  display: flex; align-items: center; justify-content: center; font-size: 0.8rem;
+}
+
+/* MODAL */
+.modal-overlay {
+  position: fixed; inset: 0; z-index: 2000;
+  background: rgba(0,0,0,0.6); backdrop-filter: blur(4px);
+  display: none; align-items: center; justify-content: center;
+  padding: 20px;
+}
+.modal-overlay.open { display: flex; }
+.modal-box {
+  background: white; border-radius: var(--radius); padding: 32px;
+  max-width: 460px; width: 100%; position: relative;
+  animation: popIn 0.3s cubic-bezier(0.175,0.885,0.32,1.275);
+  border: 4px solid var(--yellow); box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+}
+@keyframes popIn {
+  from { transform: scale(0.5); opacity: 0; }
+  to { transform: scale(1); opacity: 1; }
+}
+.modal-emoji { font-size: 4rem; text-align: center; display: block; margin-bottom: 12px; }
+.modal-title { font-family: 'Fredoka One', cursive; font-size: 1.6rem; text-align: center; color: var(--orange); margin-bottom: 8px; }
+.modal-loc { text-align: center; color: var(--sky-dark); font-weight: 700; font-size: 0.9rem; margin-bottom: 16px; }
+.modal-desc { font-size: 0.95rem; color: #444; line-height: 1.7; margin-bottom: 20px; }
+.modal-close {
+  position: absolute; top: 12px; right: 16px;
+  background: var(--orange); color: white; border: none; border-radius: 50%;
+  width: 34px; height: 34px; cursor: pointer; font-size: 1.1rem;
+  display: flex; align-items: center; justify-content: center;
+}
+.modal-fact {
+  background: linear-gradient(135deg, #FFF9C4, #FFE0B2);
+  border-radius: 16px; padding: 12px 16px;
+  font-size: 0.88rem; color: #555;
+  border-left: 4px solid var(--orange);
+}
+
+/* PAGE 4 - KAMUS */
+#page4 { background: linear-gradient(160deg, #F3E5F5 0%, #E8EAF6 100%); }
+.kamus-tabs { display: flex; gap: 12px; justify-content: center; margin-bottom: 24px; flex-wrap: wrap; }
+.kamus-tab {
+  padding: 10px 24px; border-radius: 50px; border: 3px solid var(--purple);
+  background: white; cursor: pointer; font-family: 'Fredoka One', cursive; font-size: 1rem;
+  transition: all 0.2s; color: var(--purple);
+}
+.kamus-tab.active { background: var(--purple); color: white; }
+.kamus-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(160px, 1fr)); gap: 14px; }
+.kamus-card {
+  background: white; border-radius: 20px; padding: 20px 16px; text-align: center;
+  box-shadow: var(--shadow); cursor: pointer; transition: all 0.3s;
+  border: 3px solid transparent; position: relative; overflow: hidden;
+}
+.kamus-card:hover { transform: translateY(-6px); border-color: var(--purple); }
+.kamus-card.flipped { background: linear-gradient(135deg, var(--purple), #7C3AED); color: white; }
+.kamus-word { font-family: 'Fredoka One', cursive; font-size: 1.2rem; color: var(--dark); }
+.kamus-card.flipped .kamus-word { color: white; }
+.kamus-emoji { font-size: 2.2rem; margin-bottom: 8px; display: block; }
+.kamus-back { display: none; }
+.kamus-card.flipped .kamus-front { display: none; }
+.kamus-card.flipped .kamus-back { display: block; }
+.kamus-meaning { font-size: 0.85rem; font-weight: 700; margin-bottom: 8px; }
+.kamus-example { font-size: 0.78rem; opacity: 0.9; line-height: 1.4; font-style: italic; }
+.kamus-hint { font-size: 0.7rem; color: #aaa; margin-top: 6px; }
+
+/* PAGE 5 - EKSPRESI */
+#page5 { background: linear-gradient(160deg, #FFE0E6 0%, #FFF9C4 100%); }
+.ekspresi-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 24px; }
+.ekspresi-section {
+  background: white; border-radius: var(--radius); padding: 24px;
+  box-shadow: var(--shadow);
+}
+.ekspresi-section:first-child { border-top: 5px solid var(--pink); }
+.ekspresi-section:last-child { border-top: 5px solid var(--sky); }
+.ekspresi-section h3 { font-family: 'Fredoka One', cursive; font-size: 1.2rem; margin-bottom: 16px; }
+.ekspresi-item {
+  background: linear-gradient(135deg, #F8F9FA, #F1F3F5);
+  border-radius: 14px; padding: 14px 16px; margin-bottom: 10px;
+  cursor: pointer; transition: all 0.2s; border: 2px solid transparent;
+  position: relative;
+}
+.ekspresi-item:hover { border-color: var(--yellow); background: #FFFDE7; transform: translateX(4px); }
+.ekspresi-text { font-weight: 700; font-size: 0.95rem; color: var(--dark); }
+.ekspresi-copy {
+  position: absolute; right: 12px; top: 50%; transform: translateY(-50%);
+  background: var(--yellow); border: none; border-radius: 8px; padding: 4px 8px;
+  font-size: 0.7rem; cursor: pointer; font-weight: 700; opacity: 0; transition: opacity 0.2s;
+}
+.ekspresi-item:hover .ekspresi-copy { opacity: 1; }
+
+/* PAGE 6 - BACAAN */
+#page6 { background: linear-gradient(160deg, #E8F5E9 0%, #E3F2FD 100%); }
+.bacaan-box {
+  background: white; border-radius: var(--radius); padding: 32px;
+  box-shadow: var(--shadow); max-width: 740px; margin: 0 auto;
+  border: 3px solid var(--tropic);
+}
+.bacaan-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 24px; flex-wrap: gap; gap: 12px; }
+.bacaan-title { font-family: 'Fredoka One', cursive; font-size: 1.6rem; color: var(--tropic); }
+.btn-audio {
+  background: linear-gradient(135deg, var(--tropic), #43A047);
+  color: white; border: none; border-radius: 50px;
+  padding: 10px 20px; cursor: pointer; font-family: 'Fredoka One', cursive; font-size: 0.95rem;
+  display: flex; align-items: center; gap: 8px; transition: all 0.2s;
+}
+.btn-audio:hover { transform: scale(1.05); }
+.bacaan-text { line-height: 2; font-size: 1rem; color: #333; }
+.vocab-highlight {
+  background: linear-gradient(135deg, #FFF9C4, #FFE0B2);
+  border-radius: 6px; padding: 2px 6px; cursor: pointer;
+  font-weight: 700; color: var(--orange); border-bottom: 2px solid var(--orange);
+  position: relative; display: inline-block;
+}
+.vocab-tooltip {
+  position: absolute; bottom: 100%; left: 50%; transform: translateX(-50%);
+  background: var(--dark); color: white; border-radius: 10px; padding: 8px 12px;
+  font-size: 0.8rem; white-space: nowrap; z-index: 100;
+  display: none; margin-bottom: 6px; font-weight: 600;
+}
+.vocab-tooltip::after {
+  content: ''; position: absolute; top: 100%; left: 50%; transform: translateX(-50%);
+  border: 6px solid transparent; border-top-color: var(--dark);
+}
+.vocab-highlight:hover .vocab-tooltip { display: block; }
+.bacaan-legend { display: flex; align-items: center; gap: 8px; margin-top: 20px; font-size: 0.85rem; color: #666; }
+.legend-box { width: 20px; height: 16px; background: linear-gradient(135deg, #FFF9C4, #FFE0B2); border-radius: 4px; border-bottom: 2px solid var(--orange); }
+
+/* PAGE 7 - KUIS */
+#page7 { background: linear-gradient(160deg, #E0F7FA 0%, #FFF9C4 100%); }
+.kuis-container { max-width: 680px; margin: 0 auto; }
+.kuis-header {
+  display: flex; justify-content: space-between; align-items: center;
+  background: white; border-radius: 20px; padding: 14px 20px;
+  box-shadow: var(--shadow); margin-bottom: 20px;
+  border: 3px solid var(--yellow);
+}
+.kuis-progress-bar {
+  width: 100%; height: 12px; background: #eee; border-radius: 6px;
+  margin-bottom: 20px; overflow: hidden;
+}
+.kuis-progress-fill {
+  height: 100%; background: linear-gradient(90deg, var(--sky), var(--tropic));
+  border-radius: 6px; transition: width 0.4s ease;
+}
+.kuis-q-num { font-family: 'Fredoka One', cursive; font-size: 0.9rem; color: #888; margin-bottom: 8px; }
+.kuis-q-text { font-size: 1.1rem; font-weight: 800; color: var(--dark); margin-bottom: 20px; line-height: 1.4; }
+.kuis-options { display: grid; gap: 10px; }
+.kuis-opt {
+  background: white; border: 3px solid #E5E7EB; border-radius: 16px;
+  padding: 14px 18px; cursor: pointer; transition: all 0.2s;
+  font-size: 0.95rem; font-weight: 700; text-align: left; color: var(--dark);
+  display: flex; align-items: center; gap: 12px;
+}
+.kuis-opt:hover:not(:disabled) { border-color: var(--sky); background: #E0F7FA; transform: translateX(4px); }
+.kuis-opt.correct { border-color: var(--tropic); background: #E8F5E9; color: #2E7D32; }
+.kuis-opt.wrong { border-color: #EF5350; background: #FFEBEE; color: #C62828; }
+.kuis-opt-letter {
+  width: 32px; height: 32px; border-radius: 50%; background: #F3F4F6;
+  display: flex; align-items: center; justify-content: center; font-family: 'Fredoka One', cursive;
+  flex-shrink: 0; font-size: 0.9rem;
+}
+.kuis-opt.correct .kuis-opt-letter { background: var(--tropic); color: white; }
+.kuis-opt.wrong .kuis-opt-letter { background: #EF5350; color: white; }
+.kuis-feedback {
+  margin-top: 14px; border-radius: 14px; padding: 12px 16px;
+  font-weight: 700; font-size: 0.95rem; display: none;
+}
+.kuis-feedback.show { display: block; animation: popIn 0.3s; }
+.kuis-feedback.correct { background: #E8F5E9; color: #2E7D32; border-left: 4px solid var(--tropic); }
+.kuis-feedback.wrong { background: #FFEBEE; color: #C62828; border-left: 4px solid #EF5350; }
+.btn-next {
+  width: 100%; background: linear-gradient(135deg, var(--orange), #FF8C00);
+  color: white; border: none; border-radius: 50px;
+  padding: 14px; font-family: 'Fredoka One', cursive; font-size: 1.1rem;
+  cursor: pointer; margin-top: 16px; transition: all 0.3s; display: none;
+}
+.btn-next:hover { transform: translateY(-3px); box-shadow: 0 8px 25px rgba(255,107,53,0.4); }
+.kuis-mascot { font-size: 2.5rem; }
+.score-display { font-family: 'Fredoka One', cursive; font-size: 1.1rem; color: var(--orange); }
+
+/* HASIL KUIS */
+.hasil-box {
+  background: white; border-radius: var(--radius); padding: 40px 32px; text-align: center;
+  box-shadow: var(--shadow); border: 4px solid var(--yellow);
+  display: none;
+}
+.hasil-box.show { display: block; animation: popIn 0.5s; }
+.hasil-score { font-family: 'Fredoka One', cursive; font-size: 5rem; color: var(--orange); line-height: 1; }
+.hasil-badge { font-size: 4rem; margin: 16px 0; display: block; }
+.hasil-title { font-family: 'Fredoka One', cursive; font-size: 1.8rem; margin-bottom: 8px; }
+.hasil-msg { color: #555; font-size: 1rem; margin-bottom: 24px; }
+.btn-retry {
+  background: linear-gradient(135deg, var(--sky), var(--sky-dark));
+  color: white; border: none; border-radius: 50px;
+  padding: 14px 40px; font-family: 'Fredoka One', cursive; font-size: 1.1rem;
+  cursor: pointer; transition: all 0.3s; margin: 6px;
+}
+.btn-cert {
+  background: linear-gradient(135deg, var(--purple), #7C3AED);
+  color: white; border: none; border-radius: 50px;
+  padding: 14px 40px; font-family: 'Fredoka One', cursive; font-size: 1.1rem;
+  cursor: pointer; transition: all 0.3s; margin: 6px;
+}
+.btn-retry:hover, .btn-cert:hover { transform: translateY(-3px); }
+.nama-input {
+  border: 3px solid var(--yellow); border-radius: 14px; padding: 10px 16px;
+  font-family: 'Nunito', sans-serif; font-size: 1rem; font-weight: 700;
+  text-align: center; width: 100%; max-width: 300px; margin-bottom: 16px;
+  outline: none;
+}
+.nama-input:focus { border-color: var(--orange); }
+
+/* SERTIFIKAT */
+.sertifikat-overlay {
+  position: fixed; inset: 0; z-index: 3000; background: rgba(0,0,0,0.8);
+  display: none; align-items: center; justify-content: center; padding: 20px;
+}
+.sertifikat-overlay.open { display: flex; }
+.sertifikat {
+  background: linear-gradient(135deg, #FFFDE7, #FFF9C4);
+  border-radius: var(--radius); padding: 40px; text-align: center;
+  max-width: 500px; width: 100%; position: relative;
+  border: 6px solid var(--orange);
+  box-shadow: 0 0 0 10px rgba(255,107,53,0.1), var(--shadow);
+}
+.cert-close {
+  position: absolute; top: 12px; right: 16px;
+  background: var(--orange); color: white; border: none; border-radius: 50%;
+  width: 34px; height: 34px; cursor: pointer; font-size: 1rem; font-weight: 700;
+}
+.cert-title { font-family: 'Fredoka One', cursive; font-size: 1.4rem; color: var(--orange); margin-bottom: 4px; }
+.cert-subtitle { font-size: 0.85rem; color: #888; margin-bottom: 20px; }
+.cert-name { font-family: 'Fredoka One', cursive; font-size: 2rem; color: var(--dark); border-bottom: 3px solid var(--orange); display: inline-block; padding: 0 20px 8px; margin: 12px 0; }
+.cert-achievement { font-size: 1rem; color: #555; margin: 12px 0; }
+.cert-score { font-family: 'Fredoka One', cursive; font-size: 3rem; color: var(--orange); }
+.cert-badge-big { font-size: 3rem; margin: 8px 0; display: block; }
+.cert-date { font-size: 0.8rem; color: #aaa; margin-top: 16px; }
+
+/* CONFETTI */
+.confetti-piece {
+  position: fixed; width: 10px; height: 10px; top: -10px;
+  animation: confettiFall linear forwards;
+  z-index: 5000; pointer-events: none; border-radius: 2px;
+}
+@keyframes confettiFall {
+  to { transform: translateY(110vh) rotate(720deg); opacity: 0; }
+}
+
+/* TOAST */
+.toast {
+  position: fixed; bottom: 24px; left: 50%; transform: translateX(-50%);
+  background: var(--dark); color: white; padding: 10px 24px;
+  border-radius: 50px; font-weight: 700; z-index: 4000;
+  display: none; animation: toastIn 0.3s;
+}
+@keyframes toastIn { from { opacity:0; bottom:10px; } to { opacity:1; bottom:24px; } }
+
+/* RESPONSIVE */
+@media (max-width: 600px) {
+  .nav-items { display: none; }
+  .galeri-grid { grid-template-columns: repeat(2, 1fr); }
+  .kamus-grid { grid-template-columns: repeat(2, 1fr); }
+}
+
+/* UTIL */
+.text-sky { color: var(--sky-dark); }
+.text-tropic { color: var(--tropic); }
+.text-orange { color: var(--orange); }
+.mt-8 { margin-top: 8px; }
+.mt-16 { margin-top: 16px; }
+.center { text-align: center; }
+</style>
+</head>
+<body>
+
+<!-- TOAST -->
+<div class="toast" id="toast"></div>
+
+<!-- NAV -->
+<nav class="nav">
+  <span class="nav-logo">🌴 Jelajah Indonesia</span>
+  <div class="nav-items">
+    <button class="nav-btn active" onclick="goPage(1)">🏠 Pembuka</button>
+    <button class="nav-btn" onclick="goPage(2)">🎯 Tujuan</button>
+    <button class="nav-btn" onclick="goPage(3)">🖼️ Galeri</button>
+    <button class="nav-btn" onclick="goPage(4)">📚 Kamus</button>
+    <button class="nav-btn" onclick="goPage(5)">💬 Ekspresi</button>
+    <button class="nav-btn" onclick="goPage(6)">📖 Bacaan</button>
+    <button class="nav-btn" onclick="goPage(7)">🎮 Kuis</button>
+  </div>
+</nav>
+
+<!-- CLOUD DECO -->
+<div class="clouds" style="pointer-events:none;">
+  <div class="cloud" style="top:10%;animation-duration:18s;animation-delay:0s;">☁️</div>
+  <div class="cloud" style="top:30%;animation-duration:24s;animation-delay:5s;">⛅</div>
+  <div class="cloud" style="top:60%;animation-duration:20s;animation-delay:10s;">☁️</div>
+</div>
+
+<!-- MODAL GALERI -->
+<div class="modal-overlay" id="galeriModal" onclick="closeModal(event)">
+  <div class="modal-box">
+    <button class="modal-close" onclick="closeGaleriModal()">✕</button>
+    <span class="modal-emoji" id="mEmoji"></span>
+    <div class="modal-title" id="mTitle"></div>
+    <div class="modal-loc" id="mLoc">📍 <span id="mLocText"></span></div>
+    <p class="modal-desc" id="mDesc"></p>
+    <div class="modal-fact" id="mFact"></div>
+  </div>
+</div>
+
+<!-- SERTIFIKAT -->
+<div class="sertifikat-overlay" id="sertifikatOverlay">
+  <div class="sertifikat">
+    <button class="cert-close" onclick="closeSertifikat()">✕</button>
+    <div style="font-size:2rem">🏆</div>
+    <div class="cert-title">SERTIFIKAT BIPA B1</div>
+    <div class="cert-subtitle">Menjelajahi Keindahan Indonesia</div>
+    <div style="font-size:0.9rem;color:#666">Diberikan kepada:</div>
+    <div class="cert-name" id="certName">Nama Siswa</div>
+    <div class="cert-achievement">telah menyelesaikan kuis</div>
+    <div style="font-size:0.9rem;color:#666">dengan skor:</div>
+    <span class="cert-badge-big" id="certBadge">🌟</span>
+    <div class="cert-score" id="certScore">100</div>
+    <div class="cert-achievement" id="certLevel">Duta Wisata Nusantara</div>
+    <div class="cert-date" id="certDate"></div>
+    <div style="margin-top:16px;font-size:0.8rem;color:#bbb">🇮🇩 Selamat Belajar Bahasa Indonesia!</div>
+  </div>
+</div>
+
+<!-- =================== PAGE 1 =================== -->
+<div class="page active" id="page1">
+  <div style="font-size:7rem;animation:bounce 2s ease-in-out infinite;filter:drop-shadow(0 10px 20px rgba(0,0,0,0.15))">🏝️</div>
+  <h1 class="p1-title">🌴 Menjelajahi Keindahan Indonesia</h1>
+  <p class="p1-subtitle">Ayo berpetualang mengenal tempat-tempat wisata Indonesia!</p>
+  <div class="maskot-box">
+    <span class="maskot-emoji">🦜</span>
+    <div class="maskot-name">Cendra si Cendrawasih</div>
+    <div class="maskot-speech">"Halo! Aku Cendra! Ayo kita jelajahi<br>keindahan Nusantara bersama! 🌺"</div>
+  </div>
+  <button class="btn-start" onclick="goPage(2)">Mulai Petualangan 🚀</button>
+  <div style="margin-top:24px;font-size:0.85rem;color:#888">BIPA Level B1 · Bahasa Indonesia untuk Orang Asing</div>
+</div>
+
+<!-- =================== PAGE 2 =================== -->
+<div class="page" id="page2">
+  <div class="section-wrap">
+    <div class="section-title text-tropic">🎯 Tujuan Pembelajaran</div>
+    <p class="section-sub">Setelah belajar, kamu akan bisa...</p>
+    <div class="tujuan-grid">
+      <div class="tujuan-card">
+        <span class="tujuan-badge">Membaca</span>
+        <span class="tujuan-icon">📖</span>
+        <h3>Memahami Teks Wisata</h3>
+        <p>Memahami isi teks tentang tempat-tempat wisata indah di Indonesia dengan baik.</p>
+      </div>
+      <div class="tujuan-card">
+        <span class="tujuan-badge">Kosakata</span>
+        <span class="tujuan-icon">📚</span>
+        <h3>Mengenal Kosakata Wisata</h3>
+        <p>Menguasai kata-kata penting seputar dunia pariwisata dan alam Indonesia.</p>
+      </div>
+      <div class="tujuan-card">
+        <span class="tujuan-badge">Berbicara</span>
+        <span class="tujuan-icon">💬</span>
+        <h3>Mengungkapkan Pengalaman</h3>
+        <p>Menyampaikan keinginan dan pengalaman berwisata menggunakan ekspresi yang tepat.</p>
+      </div>
+    </div>
+    <div style="text-align:center;margin-top:32px;">
+      <div style="background:white;border-radius:20px;padding:20px 28px;display:inline-flex;align-items:center;gap:12px;box-shadow:var(--shadow);border:3px solid var(--yellow);">
+        <span style="font-size:2rem">🦜</span>
+        <div>
+          <div style="font-family:'Fredoka One',cursive;color:var(--orange)">Cendra berkata:</div>
+          <div style="font-size:0.9rem;color:#555;font-weight:600">"Kamu pasti bisa! Mari kita mulai petualangan bahasa! 🌟"</div>
+        </div>
+      </div>
+    </div>
+    <div style="text-align:center;margin-top:24px;">
+      <button class="btn-start" onclick="goPage(3)" style="display:inline-flex">Lihat Galeri Wisata 🖼️</button>
+    </div>
+  </div>
+</div>
+
+<!-- =================== PAGE 3 =================== -->
+<div class="page" id="page3">
+  <div class="section-wrap">
+    <div class="section-title text-orange">🖼️ Galeri Wisata Indonesia</div>
+    <p class="section-sub">Klik kartu untuk mengetahui lebih lanjut! 👆</p>
+    <div class="galeri-grid" id="galeriGrid"></div>
+  </div>
+</div>
+
+<!-- =================== PAGE 4 =================== -->
+<div class="page" id="page4">
+  <div class="section-wrap">
+    <div class="section-title" style="color:var(--purple)">📚 Kamus Wisata</div>
+    <p class="section-sub">Klik kartu untuk melihat arti dan contoh kalimat! 🔄</p>
+    <div class="kamus-tabs">
+      <button class="kamus-tab active" onclick="showKamus('benda')">🏔️ Kata Benda</button>
+      <button class="kamus-tab" onclick="showKamus('sifat')">✨ Kata Sifat</button>
+    </div>
+    <div class="kamus-grid" id="kamusGrid"></div>
+  </div>
+</div>
+
+<!-- =================== PAGE 5 =================== -->
+<div class="page" id="page5">
+  <div class="section-wrap">
+    <div class="section-title" style="color:var(--pink)">💬 Ekspresi Berbahasa</div>
+    <p class="section-sub">Klik untuk menyalin ekspresi! Gunakan dalam percakapan sehari-hari 😊</p>
+    <div class="ekspresi-grid">
+      <div class="ekspresi-section">
+        <h3>💭 Mengungkapkan Keinginan</h3>
+        <div class="ekspresi-item" onclick="copyText(this, 'Saya tertarik untuk mengunjungi...')">
+          <div class="ekspresi-text">💡 Saya tertarik untuk mengunjungi...</div>
+          <button class="ekspresi-copy">Salin</button>
+        </div>
+        <div class="ekspresi-item" onclick="copyText(this, 'Saya penasaran dengan...')">
+          <div class="ekspresi-text">🤔 Saya penasaran dengan...</div>
+          <button class="ekspresi-copy">Salin</button>
+        </div>
+        <div class="ekspresi-item" onclick="copyText(this, 'Tempat ini ada di daftar liburan saya.')">
+          <div class="ekspresi-text">📋 Tempat ini ada di daftar liburan saya.</div>
+          <button class="ekspresi-copy">Salin</button>
+        </div>
+        <div class="ekspresi-item" onclick="copyText(this, 'Saya bermimpi pergi ke...')">
+          <div class="ekspresi-text">🌙 Saya bermimpi pergi ke...</div>
+          <button class="ekspresi-copy">Salin</button>
+        </div>
+      </div>
+      <div class="ekspresi-section">
+        <h3>✈️ Mengungkapkan Pengalaman</h3>
+        <div class="ekspresi-item" onclick="copyText(this, 'Menurut saya tempat itu sangat indah karena...')">
+          <div class="ekspresi-text">🌟 Menurut saya tempat itu sangat indah karena...</div>
+          <button class="ekspresi-copy">Salin</button>
+        </div>
+        <div class="ekspresi-item" onclick="copyText(this, 'Saya menikmati perjalanan di...')">
+          <div class="ekspresi-text">😊 Saya menikmati perjalanan di...</div>
+          <button class="ekspresi-copy">Salin</button>
+        </div>
+        <div class="ekspresi-item" onclick="copyText(this, 'Hal yang paling berkesan adalah...')">
+          <div class="ekspresi-text">💫 Hal yang paling berkesan adalah...</div>
+          <button class="ekspresi-copy">Salin</button>
+        </div>
+        <div class="ekspresi-item" onclick="copyText(this, 'Saya merekomendasikan tempat ini karena...')">
+          <div class="ekspresi-text">👍 Saya merekomendasikan tempat ini karena...</div>
+          <button class="ekspresi-copy">Salin</button>
+        </div>
+      </div>
+    </div>
+    <div style="background:white;border-radius:20px;padding:20px;margin-top:24px;border:3px solid var(--pink);text-align:center;box-shadow:var(--shadow);">
+      <span style="font-size:1.5rem">🦜</span>
+      <div style="font-family:'Fredoka One',cursive;color:var(--pink);margin-bottom:4px">Contoh Penggunaan:</div>
+      <div style="color:#555;font-size:0.9rem;line-height:1.7">
+        "Saya <strong>tertarik untuk mengunjungi</strong> Raja Ampat karena lautnya sangat indah.<br>
+        <strong>Menurut saya</strong>, tempat itu sangat <strong>unik</strong> dan <strong>autentik</strong>."
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- =================== PAGE 6 =================== -->
+<div class="page" id="page6">
+  <div class="section-wrap">
+    <div class="section-title text-tropic">📖 Bacaan Interaktif</div>
+    <p class="section-sub">Sentuh kata yang disorot untuk melihat artinya! ✨</p>
+    <div class="bacaan-box">
+      <div class="bacaan-header">
+        <div class="bacaan-title">🏘️ Keindahan Desa Penglipuran</div>
+        <button class="btn-audio" onclick="playBacaan()" id="btnAudio">
+          <span>▶</span> Dengarkan
+        </button>
+      </div>
+      <div class="bacaan-text" id="bacaanText">
+        Desa Penglipuran adalah salah satu <span class="vocab-highlight">desa adat<div class="vocab-tooltip">🏘️ desa adat = traditional village</div></span> yang paling terkenal di Bali, Indonesia. Desa ini terletak di Kabupaten Bangli dan dikenal sebagai salah satu desa terbersih di dunia.
+
+        <br><br>Saat saya tiba di sana, saya langsung terpesona oleh keindahan desa ini. Jalan utama desa dihiasi dengan <span class="vocab-highlight">rumah adat<div class="vocab-tooltip">🏠 rumah adat = traditional house</div></span> yang tertata rapi dan <span class="vocab-highlight">autentik<div class="vocab-tooltip">✨ autentik = authentic, still original</div></span>. Setiap rumah memiliki pagar bambu yang sama tingginya, menciptakan pemandangan yang sangat <span class="vocab-highlight">indah<div class="vocab-tooltip">🌟 indah = beautiful, lovely</div></span> dan teratur.
+
+        <br><br>Masyarakat Penglipuran sangat <span class="vocab-highlight">ramah<div class="vocab-tooltip">😊 ramah = friendly, welcoming</div></span> dan hangat. Mereka dengan senang hati menyambut para wisatawan. Saya menikmati berjalan-jalan di antara rumah-rumah tradisional sambil menghirup udara yang segar dan <span class="vocab-highlight">bersih<div class="vocab-tooltip">✅ bersih = clean, pure</div></span>.
+
+        <br><br>Di ujung desa, terdapat <span class="vocab-highlight">taman nasional<div class="vocab-tooltip">🌿 taman nasional = national park</div></span> bambu yang sangat asri. Suara angin yang membelai bambu menciptakan melodi alam yang menenangkan jiwa. Hal yang paling berkesan adalah ketika saya diajak oleh warga lokal untuk menyaksikan upacara adat yang <span class="vocab-highlight">unik<div class="vocab-tooltip">💎 unik = unique, one-of-a-kind</div></span> dan penuh makna.
+
+        <br><br>Saya merekomendasikan Desa Penglipuran kepada siapa saja yang ingin merasakan ketenangan dan keindahan budaya Bali yang sesungguhnya. Tempat ini benar-benar ada di daftar liburan saya selamanya! 🌺
+      </div>
+      <div class="bacaan-legend">
+        <div class="legend-box"></div>
+        <span>= Kosakata penting (sentuh untuk melihat arti)</span>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- =================== PAGE 7 =================== -->
+<div class="page" id="page7">
+  <div class="kuis-container">
+    <div class="section-title text-sky">🎮 Misi Liburan Nusantara!</div>
+    <p class="section-sub">15 soal seru menantimu! Siap? 🚀</p>
+    
+    <div id="kuisArea">
+      <div class="kuis-header">
+        <span class="kuis-mascot">🦜</span>
+        <div style="font-family:'Fredoka One',cursive;font-size:1rem">Soal <span id="qNum">1</span>/15</div>
+        <div class="score-display">⭐ <span id="scoreDisplay">0</span></div>
+      </div>
+      <div class="kuis-progress-bar"><div class="kuis-progress-fill" id="progressFill" style="width:0%"></div></div>
+      <div style="background:white;border-radius:var(--radius);padding:28px;box-shadow:var(--shadow);border:3px solid var(--yellow);">
+        <div class="kuis-q-num" id="qLabel">Pertanyaan 1 dari 15</div>
+        <div class="kuis-q-text" id="qText"></div>
+        <div class="kuis-options" id="qOptions"></div>
+        <div class="kuis-feedback" id="qFeedback"></div>
+        <button class="btn-next" id="btnNext" onclick="nextQuestion()">Lanjut ➡️</button>
+      </div>
+    </div>
+
+    <div class="hasil-box" id="hasilBox">
+      <div style="font-size:3rem" id="hasilEmoji">🎉</div>
+      <div class="hasil-score" id="hasilScore">0</div>
+      <div style="font-size:1rem;color:#888;margin-bottom:4px">POIN</div>
+      <span class="hasil-badge" id="hasilBadge">🌟</span>
+      <div class="hasil-title" id="hasilTitle">Selamat!</div>
+      <p class="hasil-msg" id="hasilMsg"></p>
+      <div style="margin-bottom:16px">
+        <input type="text" class="nama-input" id="namaInput" placeholder="Masukkan namamu untuk sertifikat...">
+      </div>
+      <button class="btn-cert" onclick="showSertifikat()">🏆 Lihat Sertifikat</button>
+      <button class="btn-retry" onclick="resetKuis()">🔄 Main Lagi</button>
+    </div>
+  </div>
+</div>
+
+<script>
+// ============================
+// NAVIGATION
+// ============================
+function goPage(n) {
+  document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+  document.querySelectorAll('.nav-btn').forEach((b,i) => b.classList.toggle('active', i===n-1));
+  const pg = document.getElementById('page'+n);
+  pg.classList.add('active');
+  window.scrollTo({top:0,behavior:'smooth'});
+  if(n===3 && !galeriBuilt) buildGaleri();
+  if(n===4 && !kamusBuilt) buildKamus();
+  if(n===7 && !kuisStarted) startKuis();
+}
+
+// ============================
+// PAGE 3 - GALERI
+// ============================
+const wisataData = [
+  {name:'Borobudur',loc:'Jawa Tengah',emoji:'🛕',tag:'Budaya',tagColor:'#A78BFA',
+   desc:'Candi Borobudur adalah candi Buddha terbesar di dunia yang dibangun pada abad ke-9. Diakui sebagai Warisan Dunia UNESCO, candi ini memiliki 504 patung Buddha dan 2.672 panel relief yang mengagumkan.',
+   fact:'💡 Fakta: Borobudur memiliki 1.460 panel naratif yang menceritakan ajaran Buddha.'},
+  {name:'Raja Ampat',loc:'Papua Barat',emoji:'🐠',tag:'Bahari',tagColor:'#4ECDC4',
+   desc:'Raja Ampat merupakan surga bawah laut dengan keanekaragaman hayati tertinggi di dunia. Lautan birunya menyimpan lebih dari 600 jenis karang dan 1.700 jenis ikan yang memukau.',
+   fact:'💡 Fakta: Raja Ampat memiliki 75% dari seluruh spesies karang yang ada di dunia!'},
+  {name:'Gunung Bromo',loc:'Jawa Timur',emoji:'🌋',tag:'Alam',tagColor:'#6BCB77',
+   desc:'Gunung Bromo adalah gunung berapi aktif yang terkenal dengan pemandangan matahari terbitnya yang dramatis. Lautan pasir di sekelilingnya menciptakan pemandangan seperti planet lain.',
+   fact:'💡 Fakta: Kawah Bromo berdiameter sekitar 800 meter dan masih aktif hingga kini.'},
+  {name:'Danau Toba',loc:'Sumatera Utara',emoji:'🏞️',tag:'Alam',tagColor:'#6BCB77',
+   desc:'Danau Toba adalah danau vulkanik terbesar di dunia dan terbesar di Asia Tenggara. Di tengahnya terdapat Pulau Samosir yang kaya akan budaya Batak yang unik dan autentik.',
+   fact:'💡 Fakta: Danau Toba terbentuk dari letusan supervulkan sekitar 74.000 tahun lalu.'},
+  {name:'Desa Penglipuran',loc:'Bali',emoji:'🏘️',tag:'Budaya',tagColor:'#A78BFA',
+   desc:'Desa Penglipuran adalah salah satu desa terbersih di dunia dengan rumah adat Bali yang tertata rapi. Desa ini menjaga tradisi leluhur dan melarang kendaraan bermotor masuk.',
+   fact:'💡 Fakta: Penglipuran telah memenangkan berbagai penghargaan sebagai desa terbersih dan terhijau.'},
+  {name:'Monas',loc:'Jakarta',emoji:'🗼',tag:'Sejarah',tagColor:'#FF6B35',
+   desc:'Monumen Nasional atau Monas adalah simbol kemerdekaan Indonesia yang berdiri megah di pusat Jakarta. Lidah api di puncaknya dilapisi emas 35 kg sebagai simbol semangat perjuangan.',
+   fact:'💡 Fakta: Monas memiliki tinggi 132 meter dan dapat dikunjungi hingga puncaknya untuk melihat Jakarta dari atas.'},
+  {name:'Taman Nasional Komodo',loc:'Nusa Tenggara Timur',emoji:'🦎',tag:'Alam',tagColor:'#6BCB77',
+   desc:'Taman Nasional Komodo adalah rumah bagi komodo, kadal terbesar di dunia. Taman ini juga memiliki pantai berpasir merah muda yang langka dan perairan yang jernih.',
+   fact:'💡 Fakta: Komodo bisa tumbuh hingga 3 meter dan beratnya mencapai 70 kg!'},
+  {name:'Pasar Terapung',loc:'Banjarmasin, Kalimantan',emoji:'🚤',tag:'Budaya',tagColor:'#A78BFA',
+   desc:'Pasar Terapung Lok Baintan adalah pasar tradisional unik di atas perahu di sungai Martapura. Para pedagang menggunakan jukung (perahu kecil) untuk berjualan sejak pukul 06.00 pagi.',
+   fact:'💡 Fakta: Pasar ini sudah ada sejak ratusan tahun lalu dan menjadi bagian budaya Suku Banjar.'},
+];
+
+let galeriBuilt = false;
+function buildGaleri() {
+  const grid = document.getElementById('galeriGrid');
+  grid.innerHTML = wisataData.map((w,i)=>`
+    <div class="wisata-card" onclick="openModal(${i})">
+      <div class="wisata-img">${w.emoji}<div class="click-hint">👆</div></div>
+      <div class="wisata-info">
+        <div class="wisata-name">${w.name}</div>
+        <div class="wisata-loc">📍 ${w.loc}</div>
+        <span class="wisata-tag" style="background:${w.tagColor}20;color:${w.tagColor}">${w.tag}</span>
+      </div>
+    </div>`).join('');
+  galeriBuilt = true;
+}
+
+function openModal(i) {
+  const w = wisataData[i];
+  document.getElementById('mEmoji').textContent = w.emoji;
+  document.getElementById('mTitle').textContent = w.name;
+  document.getElementById('mLocText').textContent = w.loc;
+  document.getElementById('mDesc').textContent = w.desc;
+  document.getElementById('mFact').textContent = w.fact;
+  document.getElementById('galeriModal').classList.add('open');
+  playChime();
+}
+function closeModal(e) { if(e.target===e.currentTarget) closeGaleriModal(); }
+function closeGaleriModal() { document.getElementById('galeriModal').classList.remove('open'); }
+
+// ============================
+// PAGE 4 - KAMUS
+// ============================
+const kamusData = {
+  benda: [
+    {word:'pegunungan',emoji:'🏔️',meaning:'mountain range / pegunungan',example:'"Gunung Bromo ada di pegunungan Jawa Timur."'},
+    {word:'danau',emoji:'🏞️',meaning:'lake / danau',example:'"Danau Toba adalah danau terbesar di Indonesia."'},
+    {word:'pantai',emoji:'🏖️',meaning:'beach / pantai',example:'"Kami bermain di pantai Raja Ampat."'},
+    {word:'laut',emoji:'🌊',meaning:'sea / ocean / laut',example:'"Laut di Raja Ampat sangat jernih dan indah."'},
+    {word:'candi',emoji:'🛕',meaning:'temple / candi',example:'"Borobudur adalah candi Buddha terbesar di dunia."'},
+    {word:'monumen',emoji:'🗽',meaning:'monument / monumen',example:'"Monas adalah monumen kebanggaan Indonesia."'},
+    {word:'desa adat',emoji:'🏘️',meaning:'traditional village',example:'"Penglipuran adalah desa adat yang bersih."'},
+    {word:'taman nasional',emoji:'🌿',meaning:'national park',example:'"Komodo ada di taman nasional yang terkenal."'},
+  ],
+  sifat: [
+    {word:'indah',emoji:'🌟',meaning:'beautiful / lovely',example:'"Pemandangan Bromo sangat indah saat fajar."'},
+    {word:'unik',emoji:'💎',meaning:'unique / one-of-a-kind',example:'"Pasar terapung adalah tempat yang sangat unik."'},
+    {word:'autentik',emoji:'✨',meaning:'authentic / still original',example:'"Desa Penglipuran sangat autentik dan tradisional."'},
+    {word:'ramah',emoji:'😊',meaning:'friendly / welcoming',example:'"Orang-orang di sana sangat ramah kepada wisatawan."'},
+    {word:'bersih',emoji:'✅',meaning:'clean / pure / hygienic',example:'"Desa Penglipuran terkenal sangat bersih."'},
+  ]
+};
+
+let kamusBuilt = false;
+let currentKamus = 'benda';
+
+function buildKamus() {
+  showKamus('benda');
+  kamusBuilt = true;
+}
+
+function showKamus(cat) {
+  currentKamus = cat;
+  document.querySelectorAll('.kamus-tab').forEach((t,i)=>t.classList.toggle('active',i===(cat==='benda'?0:1)));
+  const grid = document.getElementById('kamusGrid');
+  grid.innerHTML = kamusData[cat].map((k,i)=>`
+    <div class="kamus-card" id="kcard${i}" onclick="flipKamus(${i})">
+      <div class="kamus-front">
+        <span class="kamus-emoji">${k.emoji}</span>
+        <div class="kamus-word">${k.word}</div>
+        <div class="kamus-hint">👆 Klik untuk arti</div>
+      </div>
+      <div class="kamus-back">
+        <span class="kamus-emoji">${k.emoji}</span>
+        <div class="kamus-meaning">${k.meaning}</div>
+        <div class="kamus-example">${k.example}</div>
+      </div>
+    </div>`).join('');
+}
+
+function flipKamus(i) {
+  const card = document.getElementById('kcard'+i);
+  card.classList.toggle('flipped');
+  playChime();
+}
+
+// ============================
+// PAGE 5 - EKSPRESI
+// ============================
+function copyText(el, text) {
+  navigator.clipboard?.writeText(text).catch(()=>{});
+  showToast('✅ Disalin: "' + text + '"');
+  el.style.background = '#FFFDE7';
+  setTimeout(()=>el.style.background='',1000);
+}
+
+// ============================
+// PAGE 6 - BACAAN
+// ============================
+let speaking = false;
+function playBacaan() {
+  if(!window.speechSynthesis) { showToast('Browser tidak mendukung fitur audio 😢'); return; }
+  if(speaking) { speechSynthesis.cancel(); speaking=false; document.getElementById('btnAudio').innerHTML='<span>▶</span> Dengarkan'; return; }
+  const rawText = document.getElementById('bacaanText').innerText;
+  const utt = new SpeechSynthesisUtterance(rawText);
+  utt.lang = 'id-ID'; utt.rate = 0.85;
+  const voices = speechSynthesis.getVoices();
+  const id = voices.find(v=>v.lang.startsWith('id'));
+  if(id) utt.voice = id;
+  utt.onstart = ()=>{ speaking=true; document.getElementById('btnAudio').innerHTML='<span>⏸</span> Pause'; };
+  utt.onend = ()=>{ speaking=false; document.getElementById('btnAudio').innerHTML='<span>▶</span> Dengarkan'; };
+  speechSynthesis.speak(utt);
+}
+
+// ============================
+// PAGE 7 - KUIS
+// ============================
+const kuisData = [
+  {q:'Tempat wisata yang terkenal dengan rumah adat yang rapi adalah...',opts:['Monas','Desa Penglipuran','Raja Ampat','Danau Toba'],ans:1,emoji:'🏘️',fb:['Monas adalah monumen, bukan desa adat.','✅ Benar! Desa Penglipuran terkenal dengan rumah adat Bali yang tertata rapi!','Raja Ampat adalah wisata bahari.','Danau Toba adalah wisata alam.']},
+  {q:'🏔️ Gunung Bromo termasuk wisata...',opts:['Perairan','Pegunungan','Budaya','Kota'],ans:1,emoji:'🌋',fb:['Bromo bukan wisata perairan.','✅ Tepat! Gunung Bromo adalah wisata pegunungan yang menakjubkan!','Bromo adalah gunung berapi, bukan budaya.','Bromo bukan wisata kota.']},
+  {q:'Kata "autentik" berarti...',opts:['Ramai','Modern','Masih asli','Mahal'],ans:2,emoji:'✨',fb:['Ramai artinya crowded.','Modern artinya modern.','✅ Tepat! Autentik berarti masih asli dan tidak berubah dari aslinya!','Mahal artinya expensive.']},
+  {q:'Manakah yang termasuk perairan?',opts:['Danau Toba','Borobudur','Monas','Penglipuran'],ans:0,emoji:'🌊',fb:['✅ Ya! Danau Toba adalah perairan terbesar di Indonesia!','Borobudur adalah candi.','Monas adalah monumen.','Penglipuran adalah desa adat.']},
+  {q:'Jika ingin melihat komodo, kita pergi ke...',opts:['Raja Ampat','Monas','Taman Nasional Komodo','Bromo'],ans:2,emoji:'🦎',fb:['Raja Ampat terkenal dengan ikan laut.','Monas adalah monumen nasional.','✅ Betul sekali! Komodo hidup di Taman Nasional Komodo!','Bromo adalah gunung berapi.']},
+  {q:'Emoji mana yang paling cocok untuk pantai?',opts:['🌊','🏛️','🏔️','🚂'],ans:0,emoji:'🏖️',fb:['✅ Tepat! 🌊 adalah simbol ombak laut dan pantai!','🏛️ melambangkan bangunan bersejarah.','🏔️ melambangkan gunung.','🚂 melambangkan kereta api.']},
+  {q:'"Orang-orang di desa itu sangat baik hati." Kata yang tepat adalah...',opts:['unik','ramah','autentik','luas'],ans:1,emoji:'😊',fb:['Unik = unique/one-of-a-kind.','✅ Benar! Ramah = friendly/welcoming. Baik hati = ramah!','Autentik = authentic/genuine.','Luas = wide/spacious.']},
+  {q:'Tempat wisata yang berada di Bali adalah...',opts:['Desa Penglipuran','Danau Toba','Monas','Bromo'],ans:0,emoji:'🌺',fb:['✅ Betul! Desa Penglipuran ada di Bangli, Bali!','Danau Toba ada di Sumatera Utara.','Monas ada di Jakarta.','Bromo ada di Jawa Timur.']},
+  {q:'Kalimat yang menunjukkan keinginan adalah...',opts:['Saya menikmati perjalanan.','Saya sudah pulang.','Saya tertarik mengunjungi Raja Ampat.','Saya merekomendasikan tempat itu.'],ans:2,emoji:'💭',fb:['Kalimat pengalaman.','Kalimat fakta masa lalu.','✅ Benar! "Saya tertarik mengunjungi" menunjukkan keinginan yang kuat!','Kalimat rekomendasi, bukan keinginan.']},
+  {q:'Yang termasuk monumen adalah...',opts:['Raja Ampat','Monas','Bromo','Danau Toba'],ans:1,emoji:'🗼',fb:['Raja Ampat adalah wisata bahari.','✅ Ya! Monas (Monumen Nasional) adalah monumen kebanggaan Indonesia!','Bromo adalah gunung berapi.','Danau Toba adalah danau vulkanik.']},
+  {q:'Kata sifat untuk sesuatu yang enak dipandang adalah...',opts:['bersih','unik','ramah','indah'],ans:3,emoji:'👀',fb:['Bersih = clean.','Unik = unique.','Ramah = friendly.','✅ Tepat! Indah = beautiful, enak dipandang!']},
+  {q:'Jika kamu ingin snorkeling melihat ikan warna-warni, kamu memilih...',opts:['Raja Ampat','Monas','Borobudur','Penglipuran'],ans:0,emoji:'🤿',fb:['✅ Benar! Raja Ampat punya biodiversitas laut terkaya di dunia!','Monas adalah monumen darat.','Borobudur adalah candi.','Penglipuran adalah desa adat.']},
+  {q:'"Hal yang paling berkesan adalah saat saya melihat..." Kalimat tersebut digunakan untuk...',opts:['Bertanya','Memesan makanan','Menceritakan pengalaman','Meminta maaf'],ans:2,emoji:'📖',fb:['Bukan kalimat tanya.','Bukan kalimat pesan makanan.','✅ Tepat! Kalimat tersebut digunakan untuk menceritakan pengalaman perjalanan!','Bukan kalimat permohonan maaf.']},
+  {q:'Tempat wisata sejarah berupa candi adalah...',opts:['Borobudur','Raja Ampat','Danau Toba','Bromo'],ans:0,emoji:'🛕',fb:['✅ Benar! Borobudur adalah candi Buddha terbesar di dunia!','Raja Ampat adalah wisata bahari.','Danau Toba adalah wisata alam.','Bromo adalah gunung berapi.']},
+  {q:'🎉 Jika mendapat nilai 100, maskot berkata...',opts:['Aduh!','Selamat! Kamu Penjelajah Nusantara Hebat!','Coba Lagi!','Saya Mengantuk!'],ans:1,emoji:'🦜',fb:['Bukan kata semangat.','✅ Yeayyy! Selamat! Kamu memang Penjelajah Nusantara Hebat! 🌟','Itu untuk skor rendah.','Cendra tidak mengantuk! 😄']},
+];
+
+let currentQ = 0, score = 0, answered = false, kuisStarted = false;
+
+function startKuis() {
+  kuisStarted = true;
+  renderQuestion();
+}
+
+function renderQuestion() {
+  const q = kuisData[currentQ];
+  document.getElementById('qNum').textContent = currentQ+1;
+  document.getElementById('qLabel').textContent = `Pertanyaan ${currentQ+1} dari 15`;
+  document.getElementById('qText').textContent = q.emoji+' '+q.q;
+  document.getElementById('scoreDisplay').textContent = score;
+  document.getElementById('progressFill').style.width = (currentQ/15*100)+'%';
+  document.getElementById('qFeedback').className = 'kuis-feedback';
+  document.getElementById('btnNext').style.display = 'none';
+  answered = false;
+  const letters = ['A','B','C','D'];
+  document.getElementById('qOptions').innerHTML = q.opts.map((o,i)=>`
+    <button class="kuis-opt" id="opt${i}" onclick="selectOpt(${i})">
+      <div class="kuis-opt-letter">${letters[i]}</div>${o}
+    </button>`).join('');
+}
+
+function selectOpt(i) {
+  if(answered) return;
+  answered = true;
+  const q = kuisData[currentQ];
+  document.querySelectorAll('.kuis-opt').forEach(b=>b.disabled=true);
+  const opts = document.querySelectorAll('.kuis-opt');
+  const fb = document.getElementById('qFeedback');
+  if(i===q.ans) {
+    opts[i].classList.add('correct');
+    score += 10; // Actually tracking raw score
+    // Score per question already +1 counted differently – simpler: track correct count
+    fb.textContent = '🎉 '+q.fb[i];
+    fb.className = 'kuis-feedback correct show';
+    playCorrect();
+  } else {
+    opts[i].classList.add('wrong');
+    opts[q.ans].classList.add('correct');
+    fb.textContent = '😅 '+q.fb[i];
+    fb.className = 'kuis-feedback wrong show';
+    playWrong();
+  }
+  document.getElementById('btnNext').style.display = 'block';
+}
+
+// Recalculate score properly
+let correctCount = 0;
+const originalSelectOpt = selectOpt;
+function selectOpt(i) {
+  if(answered) return;
+  answered = true;
+  const q = kuisData[currentQ];
+  document.querySelectorAll('.kuis-opt').forEach(b=>b.disabled=true);
+  const opts = document.querySelectorAll('.kuis-opt');
+  const fb = document.getElementById('qFeedback');
+  if(i===q.ans) {
+    opts[i].classList.add('correct');
+    correctCount++;
+    score = correctCount * 10;
+    document.getElementById('scoreDisplay').textContent = score;
+    fb.textContent = '🎉 '+q.fb[i];
+    fb.className = 'kuis-feedback correct show';
+    playCorrect();
+  } else {
+    opts[i].classList.add('wrong');
+    opts[q.ans].classList.add('correct');
+    fb.textContent = '😅 '+q.fb[i];
+    fb.className = 'kuis-feedback wrong show';
+    playWrong();
+  }
+  document.getElementById('btnNext').style.display = 'block';
+}
+
+function nextQuestion() {
+  currentQ++;
+  if(currentQ >= kuisData.length) {
+    showHasil();
+  } else {
+    renderQuestion();
+  }
+}
+
+function showHasil() {
+  document.getElementById('kuisArea').style.display='none';
+  const hasil = document.getElementById('hasilBox');
+  hasil.classList.add('show');
+  const finalScore = correctCount * 10; // Simpler: count correct * 10 = wrong, use actual formula
+  const pts = correctCount; // number correct
+  const displayScore = pts * 10;
+  document.getElementById('hasilScore').textContent = displayScore;
+  document.getElementById('progressFill').style.width='100%';
+  let badge, title, msg;
+  if(displayScore >= 90) {
+    badge='🌟'; title='Duta Wisata Nusantara!'; msg='Luar biasa! Kamu menguasai semua materi tentang keindahan Indonesia! Cendra sangat bangga! 🦜';
+    document.getElementById('hasilEmoji').textContent='🎊';
+    launchConfetti();
+    playApplause();
+  } else if(displayScore >= 60) {
+    badge='🧳'; title='Penjelajah Aktif!'; msg='Bagus! Kamu sudah mengenal banyak tempat wisata Indonesia. Terus semangat belajar! 💪';
+    document.getElementById('hasilEmoji').textContent='🎉';
+  } else {
+    badge='🐣'; title='Wisatawan Pemula!'; msg='Jangan menyerah! Baca lagi materi dan coba lagi. Kamu pasti bisa! 🌱';
+    document.getElementById('hasilEmoji').textContent='🤗';
+  }
+  document.getElementById('hasilBadge').textContent = badge;
+  document.getElementById('hasilTitle').textContent = title;
+  document.getElementById('hasilMsg').textContent = msg;
+}
+
+function resetKuis() {
+  currentQ=0; score=0; correctCount=0; answered=false;
+  document.getElementById('hasilBox').classList.remove('show');
+  document.getElementById('kuisArea').style.display='block';
+  renderQuestion();
+}
+
+// ============================
+// SERTIFIKAT
+// ============================
+function showSertifikat() {
+  const nama = document.getElementById('namaInput').value.trim() || 'Siswa BIPA';
+  const pts = correctCount * 10;
+  let badge, level;
+  if(pts>=90){badge='🌟';level='Duta Wisata Nusantara';}
+  else if(pts>=60){badge='🧳';level='Penjelajah Aktif';}
+  else {badge='🐣';level='Wisatawan Pemula';}
+  document.getElementById('certName').textContent = nama;
+  document.getElementById('certScore').textContent = pts + ' Poin';
+  document.getElementById('certBadge').textContent = badge;
+  document.getElementById('certLevel').textContent = level;
+  document.getElementById('certDate').textContent = 'Tanggal: ' + new Date().toLocaleDateString('id-ID',{year:'numeric',month:'long',day:'numeric'});
+  document.getElementById('sertifikatOverlay').classList.add('open');
+}
+function closeSertifikat() { document.getElementById('sertifikatOverlay').classList.remove('open'); }
+
+// ============================
+// AUDIO
+// ============================
+const ctx = new (window.AudioContext||window.webkitAudioContext||function(){})();
+function beep(freq,dur,type='sine',vol=0.3) {
+  if(!ctx) return;
+  try{
+    const o=ctx.createOscillator(), g=ctx.createGain();
+    o.connect(g); g.connect(ctx.destination);
+    o.type=type; o.frequency.value=freq;
+    g.gain.setValueAtTime(vol,ctx.currentTime);
+    g.gain.exponentialRampToValueAtTime(0.001,ctx.currentTime+dur);
+    o.start(); o.stop(ctx.currentTime+dur);
+  }catch(e){}
+}
+function playChime(){beep(880,0.15);setTimeout(()=>beep(1100,0.15),100);}
+function playCorrect(){beep(523,0.1);setTimeout(()=>beep(659,0.1),100);setTimeout(()=>beep(784,0.2),200);}
+function playWrong(){beep(300,0.3,'sawtooth',0.1);}
+function playApplause() {
+  for(let i=0;i<20;i++) setTimeout(()=>beep(200+Math.random()*400,0.05,'sine',0.05),i*80);
+}
+
+// ============================
+// CONFETTI
+// ============================
+function launchConfetti() {
+  const colors=['#FFD166','#FF6B35','#4ECDC4','#6BCB77','#A78BFA','#FF85A1'];
+  for(let i=0;i<100;i++) {
+    setTimeout(()=>{
+      const el=document.createElement('div');
+      el.className='confetti-piece';
+      el.style.cssText=`left:${Math.random()*100}vw;background:${colors[Math.floor(Math.random()*colors.length)]};animation-duration:${1.5+Math.random()*2}s;animation-delay:${Math.random()*0.5}s;transform:rotate(${Math.random()*360}deg);width:${6+Math.random()*8}px;height:${6+Math.random()*8}px;`;
+      document.body.appendChild(el);
+      el.addEventListener('animationend',()=>el.remove());
+    },i*30);
+  }
+}
+
+// ============================
+// TOAST
+// ============================
+function showToast(msg) {
+  const t=document.getElementById('toast');
+  t.textContent=msg; t.style.display='block';
+  clearTimeout(t._t);
+  t._t=setTimeout(()=>t.style.display='none',2500);
+}
+
+// ============================
+// INIT
+// ============================
+document.addEventListener('DOMContentLoaded', ()=>{
+  buildGaleri();
+  buildKamus();
+  startKuis();
+  // Resume AudioContext on first interaction
+  document.addEventListener('click',()=>{if(ctx.state==='suspended')ctx.resume();},{once:true});
+});
+</script>
+</body>
+</html>
